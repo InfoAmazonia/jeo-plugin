@@ -44,7 +44,7 @@ jeo-plugin/
 │   │   ├── settings/             # Settings page
 │   │   ├── sidebars/             # Gutenberg sidebars (assets)
 │   │   ├── menu/                 # Admin menu
-│   │   ├── admin/                # Dashboard + Welcome pages
+│   │   ├── admin/                # Dashboard page
 │   │   ├── cli/                  # WP-CLI commands
 │   │   └── traits/               # Singleton, Rest_Validate_Meta
 │   ├── js/

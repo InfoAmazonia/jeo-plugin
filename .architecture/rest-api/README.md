@@ -70,7 +70,6 @@ See [`ai/README.md`](../ai/README.md) for full details.
 |-------|--------|-------------|
 | `/jeo/v1/all-pins` | GET | GeoJSON with all geolocated post points |
 | `/jeo/v1/dashboard-stats` | GET | Counts of maps, layers, geolocated posts |
-| `/jeo/v1/readme` | GET | README content for welcome page |
 
 ## CPT REST (Standard WordPress)
 
