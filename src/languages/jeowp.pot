@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T18:18:30+00:00\n"
+"POT-Creation-Date: 2026-11-30T21:01:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: jeowp\n"
@@ -3915,10 +3915,6 @@ msgid "Generate new editorial suggestions based on the current post content."
 msgstr ""
 
 #: js/build/contextSidebar.js:2
-msgid "Failed to clear conversation."
-msgstr ""
-
-#: js/build/contextSidebar.js:2
 msgid "Restoring conversation..."
 msgstr ""
 
@@ -3955,14 +3951,6 @@ msgid "Retry"
 msgstr ""
 
 #: js/build/contextSidebar.js:2
-msgid "Clear everything?"
-msgstr ""
-
-#: js/build/contextSidebar.js:2
-msgid "Yes, clear"
-msgstr ""
-
-#: js/build/contextSidebar.js:2
 #: js/build/discovery.js:1
 #: js/build/discovery.js:6
 #: js/build/mapBlocks.js:15
@@ -3977,6 +3965,22 @@ msgstr ""
 
 #: js/build/contextSidebar.js:2
 msgid "AI Context Assistant"
+msgstr ""
+
+#: js/build/contextSidebar.js:2
+msgid "Clear everything?"
+msgstr ""
+
+#: js/build/contextSidebar.js:2
+msgid "Yes, clear"
+msgstr ""
+
+#: js/build/contextSidebar.js:2
+msgid "Failed to clear conversation."
+msgstr ""
+
+#: js/build/contextSidebar.js:2
+msgid "This will delete the conversation, all suggestions and their history for this article."
 msgstr ""
 
 #: js/build/contextSidebar.js:2

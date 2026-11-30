@@ -6102,3 +6102,7 @@ msgstr "Enriquecido"
 #, js-format
 msgid "Restore version %1$d (%2$s)"
 msgstr "Restaurar a versão %1$d (%2$s)"
+
+#: js/build/contextSidebar.js:2
+msgid "This will delete the conversation, all suggestions and their history for this article."
+msgstr ""

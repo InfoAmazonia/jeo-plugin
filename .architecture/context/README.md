@@ -24,7 +24,7 @@ The sidebar asset (`jeo-context-sidebar`) is enqueued for enabled post types reg
 | `src/js/src/context-sidebar/index.js` | Entry point — `registerPlugin('jeo-context-sidebar')` with `PluginDocumentSettingPanel`; branches between the gate (no AI configured) and the chat panel |
 | `src/js/src/context-sidebar/gate.js` | Contract-D helpers: defensive reads of `ai_configured` / `can_configure_ai` across the `jeo`/`jeoMapVars`/`jeoContext` localizes + AI settings URL derivation |
 | `src/js/src/context-sidebar/context-gate.js` | "AI Provider Required" gate (Knowledge Base tone): CTA "Configure AI Provider" (new tab) for `manage_options`, plain "ask the site administrator" message otherwise. Never blocks saving |
-| `src/js/src/context-sidebar/context-chat-panel.js` | Chat UI, state management, API calls, expand modal; Clear has a two-step inline confirmation |
+| `src/js/src/context-sidebar/context-chat-panel.js` | Chat UI, state management, API calls, expand modal; Clear asks for confirmation in a `ConfirmDialog` overlay (rendered once at the component root, outside `renderChat()`) |
 | `src/js/src/context-sidebar/suggested-paragraphs.js` | Renders suggested paragraphs with inline HTML support. "Insert" creates `core/paragraph` block; "Copy" uses triple-fallback rich-text clipboard. "References used" always renders (explanatory empty state). "Inserted" derives from article content detection. Non-blocking language-mismatch warning on insert |
 | `src/js/src/context-sidebar/text-repair.js` | Display-boundary repair of corrupted `\n` escapes ("support.nnAll") — display/insert/copy only, stored content never modified |
 | `src/js/src/context-sidebar/content-detection.js` | Plain-text normalization + containment check used by the durable "Inserted" state (K-6) |
@@ -381,7 +381,7 @@ State management and API interaction:
 | Generate Suggestions | `/context/setup` | `runSetup()` | Creates initial suggestions from post content |
 | Send | `/context/chat` | `sendMessage()` | Submits user message, receives updated suggestions |
 | Retry | `/context/chat` | `handleRetry()` | Sends implicit "Generate new editorial suggestions..." message |
-| Clear | `/context/clear` | `handleClear()` | Two-step inline confirmation ("Clear everything?" → "Yes, clear"/"Cancel"); disabled while the AI processes; deletes all state (client + server), generates new UUID |
+| Clear | `/context/clear` | `handleClear()` | Confirmation dialog (`__experimentalConfirmDialog` — "Clear everything?" → "Yes, clear"/"Cancel"; ESC/overlay dismiss = cancel); disabled while the AI processes; deletes all state (client + server), generates new UUID |
 
 ### `suggested-paragraphs.js` — Paragraph Cards
 
@@ -443,5 +443,5 @@ Below the prompt editor, an **AI Context Prompt Engineer Assistant** card mirror
 - **Expand modal**: Compact panel with expand button for better chat UX in a full modal.
 - **Insert tracking**: "Inserted" derives from article content detection (K-6) — never a blind flag; survives reloads and reverts when the paragraph is removed.
 - **AI gate (2.1)**: With no AI provider configured, the panel renders the gate pattern (Knowledge Base tone) via `context-gate.js` — CTA for `manage_options`, "ask the administrator" otherwise; never blocks saving. Flags read defensively across localizes (Contract D).
-- **Destructive Clear (G-A)**: two-step inline confirmation + disabled while the AI processes; the clear itself still wipes client + server state.
+- **Destructive Clear (G-A)**: confirmation dialog (`__experimentalConfirmDialog` overlay — no inline cluster, so the compact sidebar actions row never wraps) + disabled while the AI processes; the clear itself still wipes client + server state.
 - **State restoration**: On mount, `GET /context/state` restores the previous session so closing/reopening the panel or refreshing the page does not lose context.

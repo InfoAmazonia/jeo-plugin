@@ -212,28 +212,6 @@
 	margin: 0;
 }
 
-/* 3.3 (G-A): inline two-step Clear confirmation.
-   GAP-C: the cluster must wrap inside the compact sidebar (1440px viewport) —
-   the "Cancel" exit can never overflow out of reach. */
-
-.jeo-context-chat__secondary-actions {
-	flex-wrap: wrap;
-	row-gap: 4px;
-}
-
-.jeo-context-chat__clear-confirm {
-	display: inline-flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 4px 6px;
-	max-width: 100%;
-}
-
-.jeo-context-chat__clear-confirm-text {
-	font-size: 11px;
-	color: #50575e;
-}
-
 /* Suggestions */
 
 .jeo-context-suggestions {

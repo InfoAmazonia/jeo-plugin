@@ -5,6 +5,7 @@ import {
 	Modal,
 	Spinner,
 	Notice,
+	__experimentalConfirmDialog as ConfirmDialog,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
@@ -49,7 +50,7 @@ const ContextChatPanel = ( { postId } ) => {
 	const [ suggestionHistory, setSuggestionHistory ] = useState( [] );
 	const [ isExpanded, setIsExpanded ] = useState( false );
 	const [ hasStarted, setHasStarted ] = useState( false );
-	// 3.3 (G-A): lightweight two-step confirmation before the destructive Clear.
+	// 3.3 (G-A): the destructive Clear asks for confirmation in a dialog overlay.
 	const [ isConfirmingClear, setIsConfirmingClear ] = useState( false );
 	const messagesEndRef = useRef( null );
 
@@ -497,47 +498,15 @@ const ContextChatPanel = ( { postId } ) => {
 						>
 							{ __( 'Retry', 'jeowp' ) }
 						</Button>
-						{ isConfirmingClear ? (
-							<span
-								className="jeo-context-chat__clear-confirm"
-								role="alert"
-							>
-								<span className="jeo-context-chat__clear-confirm-text">
-									{ __( 'Clear everything?', 'jeowp' ) }
-								</span>
-								<Button
-									variant="tertiary"
-									size="small"
-									isDestructive
-									onClick={ handleClear }
-									disabled={ isLoading }
-									className="jeo-context-chat__clear"
-								>
-									{ __( 'Yes, clear', 'jeowp' ) }
-								</Button>
-								<Button
-									variant="tertiary"
-									size="small"
-									onClick={ () =>
-										setIsConfirmingClear( false )
-									}
-									disabled={ isLoading }
-									className="jeo-context-chat__clear-cancel"
-								>
-									{ __( 'Cancel', 'jeowp' ) }
-								</Button>
-							</span>
-						) : (
-							<Button
-								variant="tertiary"
-								size="small"
-								onClick={ () => setIsConfirmingClear( true ) }
-								disabled={ isLoading || isRestoring }
-								className="jeo-context-chat__clear"
-							>
-								{ __( 'Clear', 'jeowp' ) }
-							</Button>
-						) }
+						<Button
+							variant="tertiary"
+							size="small"
+							onClick={ () => setIsConfirmingClear( true ) }
+							disabled={ isLoading || isRestoring }
+							className="jeo-context-chat__clear"
+						>
+							{ __( 'Clear', 'jeowp' ) }
+						</Button>
 					</div>
 				</div>
 			</div>
@@ -588,6 +557,24 @@ const ContextChatPanel = ( { postId } ) => {
 				>
 					{ renderChat( true ) }
 				</Modal>
+			) }
+
+			{ /* 3.3 (G-A): rendered once at the component root — the chat
+			   renders in two simultaneous instances (compact panel and expand
+			   modal), so nesting it in renderChat() would duplicate it. */ }
+			{ isConfirmingClear && (
+				<ConfirmDialog
+					title={ __( 'Clear everything?', 'jeowp' ) }
+					confirmButtonText={ __( 'Yes, clear', 'jeowp' ) }
+					cancelButtonText={ __( 'Cancel', 'jeowp' ) }
+					onConfirm={ handleClear }
+					onCancel={ () => setIsConfirmingClear( false ) }
+				>
+					{ __(
+						'This will delete the conversation, all suggestions and their history for this article.',
+						'jeowp'
+					) }
+				</ConfirmDialog>
 			) }
 		</div>
 	);
