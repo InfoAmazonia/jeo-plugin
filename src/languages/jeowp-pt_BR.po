@@ -5460,8 +5460,8 @@ msgstr "Nenhuma camada"
 #, php-format
 msgid "%s layer"
 msgid_plural "%s layers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s camada"
+msgstr[1] "%s camadas"
 
 #: includes/maps/class-maps.php:114
 msgid "Disabled"
@@ -6090,8 +6090,8 @@ msgstr "Adicionada"
 #, js-format
 msgid "%d layer selected"
 msgid_plural "%d layers selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d camada selecionada"
+msgstr[1] "%d camadas selecionadas"
 
 #: js/build/postsSidebar.js:3
 msgid "Enriched"
@@ -6105,4 +6105,4 @@ msgstr "Restaurar a versão %1$d (%2$s)"
 
 #: js/build/contextSidebar.js:2
 msgid "This will delete the conversation, all suggestions and their history for this article."
-msgstr ""
+msgstr "Isto excluirá a conversa, todas as sugestões e o histórico delas deste artigo."
