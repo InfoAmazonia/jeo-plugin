@@ -97,7 +97,7 @@ class Jeo {
 	}
 
 	/**
-	 * Register REST routes for dashboard pins, stats, and readme endpoints.
+	 * Register REST routes for dashboard pins and stats endpoints.
 	 *
 	 * @return void
 	 */
@@ -124,79 +124,6 @@ class Jeo {
 				},
 			)
 		);
-
-		register_rest_route(
-			'jeo/v1',
-			'/readme',
-			array(
-				'methods'             => 'GET',
-				'callback'            => array( $this, 'api_get_readme' ),
-				'permission_callback' => function () {
-					return current_user_can( 'read' );
-				},
-			)
-		);
-	}
-
-	/**
-	 * Returns the content of all README*.md files found in the plugin root.
-	 * Also looks one level up to support Docker development environments where only src is mounted.
-	 */
-	public function api_get_readme() {
-		$paths = array(
-			JEO_BASEPATH . 'README*.md',
-			dirname( JEO_BASEPATH ) . '/README*.md',
-		);
-
-		$files = array();
-		foreach ( $paths as $path ) {
-			$found = glob( $path );
-			if ( is_array( $found ) ) {
-				$files = array_merge( $files, $found );
-			}
-		}
-
-		// Remove duplicates (same filename in different paths).
-		$unique_files = array();
-		foreach ( $files as $file ) {
-			$name = basename( $file );
-			if ( ! isset( $unique_files[ $name ] ) ) {
-				$unique_files[ $name ] = $file;
-			}
-		}
-
-		$readmes = array();
-
-		if ( empty( $unique_files ) ) {
-			$payload = \Jeo\Error_Presenter::wrap(
-				__( 'The onboarding documentation could not be loaded.', 'jeowp' ),
-				__( 'Try again in a few moments. If the problem persists, reinstall the JEO plugin — the welcome guide file is missing from the plugin folder.', 'jeowp' ),
-				'No README files found (searched: ' . implode( ', ', $paths ) . ')'
-			);
-
-			return new \WP_REST_Response(
-				array_merge( array( 'success' => false ), $payload ),
-				404
-			);
-		}
-
-		foreach ( $unique_files as $file_name => $file_path ) {
-			// Create a friendly label: README_BR.md -> BR, README.md -> Default.
-			$label = str_replace( array( 'README_', 'README', '.md' ), '', $file_name );
-			$label = empty( $label ) ? 'English' : str_replace( '_', ' ', $label );
-
-			// Map specific codes to names.
-			if ( 'BR' === $label ) {
-				$label = 'Português Brasil';
-			}
-
-			$readmes[] = array(
-				'label'   => $label,
-				'content' => file_get_contents( $file_path ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			);
-		}
-
-		return new \WP_REST_Response( $readmes, 200 );
 	}
 
 	/**

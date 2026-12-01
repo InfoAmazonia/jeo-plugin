@@ -31,15 +31,15 @@ msgstr "Mapas interativos para o editor de blocos do WordPress"
 msgid "InfoAmazonia"
 msgstr "InfoAmazonia"
 
-#: includes/class-jeo.php:1097
+#: includes/class-jeo.php:1024
 msgid "Mapbox was selected as the rendering library, but no Mapbox API key is configured. Falling back to MapLibre."
 msgstr "Mapbox foi selecionado como biblioteca de renderização, mas nenhuma chave de API do Mapbox está configurada. Voltando para MapLibre."
 
-#: includes/class-jeo.php:1098
+#: includes/class-jeo.php:1025
 msgid "Mapbox was selected as the rendering library, but the external Mapbox SDK could not be loaded. Falling back to MapLibre."
 msgstr "Mapbox foi selecionado como biblioteca de renderização, mas o SDK externo do Mapbox não pôde ser carregado. Voltando para MapLibre."
 
-#: includes/class-jeo.php:1651
+#: includes/class-jeo.php:1578
 #: js/build/mapBlocks.js:13
 msgid "Read more"
 msgstr "Ler mais"
@@ -1806,11 +1806,11 @@ msgstr "Geolocalizar este post"
 msgid "Geolocation"
 msgstr "Geolocalização"
 
-#: includes/class-jeo.php:833
+#: includes/class-jeo.php:760
 msgid "Ordered list of map-layer IDs to return."
 msgstr "Lista ordenada dos IDs das camadas a serem retornados."
 
-#: includes/class-jeo.php:838
+#: includes/class-jeo.php:765
 msgid "Request context."
 msgstr "Contexto da requisição."
 
@@ -3222,13 +3222,8 @@ msgstr "Propriedades de paint do mapa"
 msgid "Map layout properties"
 msgstr "Propriedades de layout do mapa"
 
-#: includes/menu/class-menu.php:49
-#: includes/menu/class-menu.php:50
-msgid "Welcome"
-msgstr "Bem-vindo"
-
-#: includes/menu/class-menu.php:59
-#: includes/menu/class-menu.php:60
+#: includes/menu/class-menu.php:51
+#: includes/menu/class-menu.php:52
 msgid "Dashboard"
 msgstr "Painel"
 
@@ -4535,11 +4530,11 @@ msgstr "Pré-visualização interativa de mapa para o editor do tipo de post Map
 msgid "Unable to retrieve the address for the selected point."
 msgstr "Não foi possível obter o endereço para o ponto selecionado."
 
-#: includes/class-jeo.php:1892
+#: includes/class-jeo.php:1819
 msgid "This JEO embed is not available."
 msgstr "Este embed JEO não está disponível."
 
-#: includes/class-jeo.php:1893
+#: includes/class-jeo.php:1820
 msgid "Embed not available"
 msgstr "Embed indisponível"
 
@@ -4976,12 +4971,12 @@ msgstr "Seu navegador não conseguiu determinar sua localização. Isso pode oco
 msgid "%d manually-added layer(s) were preserved during AI refinement."
 msgstr "%d camada(s) adicionada(s) manualmente preservada(s) durante o refinamento da IA."
 
-#: includes/class-jeo.php:2226
+#: includes/class-jeo.php:2153
 msgid "A Mapbox style ID and access token are required."
 msgstr "Um ID de estilo do Mapbox e um token de acesso são obrigatórios."
 
-#: includes/class-jeo.php:2237
-#: includes/class-jeo.php:2275
+#: includes/class-jeo.php:2164
+#: includes/class-jeo.php:2202
 msgid "Unexpected Mapbox style payload."
 msgstr "Resposta de estilo do Mapbox inesperada."
 
@@ -5276,12 +5271,12 @@ msgstr "Estilo da camada"
 msgid "How the GeoJSON features are drawn."
 msgstr "Como as feições do GeoJSON são desenhadas."
 
-#: includes/class-jeo.php:2333
+#: includes/class-jeo.php:2260
 msgid "A valid http(s) style URL is required."
 msgstr "Uma URL de estilo http(s) válida é obrigatória."
 
-#: includes/class-jeo.php:2348
-#: includes/class-jeo.php:2381
+#: includes/class-jeo.php:2275
+#: includes/class-jeo.php:2308
 msgid "Unexpected style JSON payload."
 msgstr "Conteúdo inesperado no style JSON."
 
@@ -5589,7 +5584,6 @@ msgstr "Não foi possível carregar a pré-visualização: a origem da camada é
 msgid "You can still save a draft, but the map will not render until this is fixed."
 msgstr "Você ainda pode salvar um rascunho, mas o mapa não será renderizado até isso ser corrigido."
 
-#: includes/admin/welcome-page.php:139
 #: js/build/layersSidebar.js:12
 #: js/build/mapBlocks.js:16
 #: js/build/mapsSidebar.js:4
@@ -5653,15 +5647,6 @@ msgstr "Este mapa foi salvo sem camadas. Use \"Editar configurações de camadas
 #: js/build/mapsSidebar.js:4
 msgid "The interactive map editor is not loaded yet. Save the draft to load it."
 msgstr "O editor interativo de mapas ainda não foi carregado. Salve o rascunho para carregá-lo."
-
-#: includes/admin/welcome-page.php:133
-#: includes/class-jeo.php:172
-msgid "The onboarding documentation could not be loaded."
-msgstr "Não foi possível carregar a documentação de boas-vindas."
-
-#: includes/admin/welcome-page.php:134
-msgid "Try again in a few moments."
-msgstr "Tente novamente em alguns instantes."
 
 #: includes/ai/settings/tab-bulk.php:62
 msgid "Recent background activity"
@@ -5729,10 +5714,6 @@ msgstr "Usar um prompt personalizado"
 msgid "Include taxonomies in the AI request"
 msgstr "Incluir taxonomias na solicitação à IA"
 
-#: includes/class-jeo.php:173
-msgid "Try again in a few moments. If the problem persists, reinstall the JEO plugin — the welcome guide file is missing from the plugin folder."
-msgstr "Tente novamente em alguns instantes. Se o problema persistir, reinstale o plugin JEO — o arquivo do guia de boas-vindas está faltando na pasta do plugin."
-
 #: includes/layers/class-layers.php:81
 #: includes/layers/class-layers.php:86
 msgid "Origin"
@@ -5772,8 +5753,8 @@ msgstr "Ajustado de %1$s para o mínimo de %2$s"
 msgid "Adjusted from %1$s to %2$s (zoom levels cannot be negative)"
 msgstr "Ajustado de %1$s para %2$s (os níveis de zoom não podem ser negativos)"
 
-#: includes/menu/class-menu.php:69
-#: includes/menu/class-menu.php:70
+#: includes/menu/class-menu.php:61
+#: includes/menu/class-menu.php:62
 msgid "AI Settings"
 msgstr "Configurações de IA"
 

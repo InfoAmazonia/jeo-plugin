@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Manages the JEO admin menu structure and dashboard/welcome page assets.
+ * Manages the JEO admin menu structure and dashboard page assets.
  */
 class Menu {
 
@@ -26,44 +26,36 @@ class Menu {
 	}
 
 	/**
-	 * Register the JEO top-level admin menu and its submenus (Welcome, Dashboard, AI Settings).
+	 * Register the JEO top-level admin menu and its submenus (Dashboard, AI Settings).
 	 *
 	 * @return void
 	 */
 	public function add_main_menu() {
-		// 1. O Menu Principal (Pai) agora aponta para a Welcome Page por padrão
+		// 1. Top-level menu: the Dashboard is the landing page of the JEO menu.
 		add_menu_page(
 			__( 'JEO', 'jeowp' ),
 			__( 'JEO', 'jeowp' ),
 			// phpcs:ignore WordPress.WP.Capabilities.Unknown -- Registered by Maps::add_capabilities().
 			'edit_maps',
 			'jeo-main-menu',
-			array( $this, 'render_welcome_page' ),
+			array( $this, 'render_dashboard_page' ),
 			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Encodes a bundled local SVG into a menu-icon data URI.
 			'data:image/svg+xml;base64,' . base64_encode( file_get_contents( JEO_BASEPATH . '/js/src/icons/jeo.svg' ) )
 		);
 
-		// 2. Submenu Welcome (Ocupa a primeira posição, slug igual ao pai para ser o default)
-		add_submenu_page(
-			'jeo-main-menu',
-			__( 'Welcome', 'jeowp' ),
-			__( 'Welcome', 'jeowp' ),
-			'read',
-			'jeo-main-menu',
-			array( $this, 'render_welcome_page' )
-		);
-
-		// 3. Submenu Dashboard (Segunda posição, agora chamado de Experimental)
+		// 2. Dashboard submenu: first position, sharing the parent slug so it
+		// becomes the menu's default entry and replaces the automatic
+		// duplicate parent entry WordPress would otherwise add.
 		add_submenu_page(
 			'jeo-main-menu',
 			__( 'Dashboard', 'jeowp' ),
 			__( 'Dashboard', 'jeowp' ),
 			'read',
-			'jeo-dashboard',
+			'jeo-main-menu',
 			array( $this, 'render_dashboard_page' )
 		);
 
-		// 4. Submenu AI Settings - Posicionado após Dashboard e antes dos CPTs (Maps, Layers)
+		// 3. Submenu AI Settings - Posicionado após Dashboard e antes dos CPTs (Maps, Layers)
 		add_submenu_page(
 			'jeo-main-menu',
 			__( 'AI Settings', 'jeowp' ),
@@ -73,7 +65,7 @@ class Menu {
 			array( \jeo_ai_settings(), 'render_settings_page' )
 		);
 
-		// 5. Separator between the JEO utility pages (Welcome, Dashboard, AI
+		// 4. Separator between the JEO utility pages (Dashboard, AI
 		// Settings) and the content types (Maps, Layers, Story Maps) — pure
 		// CSS on the first CPT entry (a11y B-9: no focusable stub link in the
 		// tab order; the previous `add_submenu_page` separator was an empty,
@@ -100,7 +92,7 @@ class Menu {
 	}
 
 	/**
-	 * Enqueue MapLibre or Mapbox GL JS assets on the dashboard and welcome admin pages.
+	 * Enqueue MapLibre or Mapbox GL JS assets on the dashboard admin page.
 	 *
 	 * @param string $hook Current admin page hook.
 	 * @return void
@@ -128,14 +120,5 @@ class Menu {
 	 */
 	public function render_dashboard_page() {
 		include JEO_BASEPATH . '/includes/admin/dashboard-page.php';
-	}
-
-	/**
-	 * Render the JEO welcome admin page from its template.
-	 *
-	 * @return void
-	 */
-	public function render_welcome_page() {
-		include JEO_BASEPATH . '/includes/admin/welcome-page.php';
 	}
 }

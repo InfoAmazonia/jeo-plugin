@@ -11,7 +11,6 @@
 | `src/includes/settings/ai-logs-page.php` | AI cost dashboard |
 | `src/includes/menu/class-menu.php` | Admin menu |
 | `src/includes/admin/dashboard-page.php` | Geographic dashboard |
-| `src/includes/admin/welcome-page.php` | Welcome/onboarding |
 
 ## Settings (Option `jeo-settings`)
 
@@ -71,8 +70,7 @@ array.
 
 ```
 Jeo
-├── Welcome           (submenu: welcome)
-├── Dashboard         (submenu: dashboard)
+├── Dashboard         (submenu: default entry — shares the parent slug `jeo-main-menu`; replaced the removed Welcome page)
 ├── AI Settings       (submenu: ai-settings; renamed from "AI (new)" in W2)
 ├── ───               (hairline separator, `jeo-menu-separator` — splits JEO utility pages from content types)
 ├── Maps              (CPT: map)

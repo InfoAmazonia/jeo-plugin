@@ -196,22 +196,6 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/welcome-page.php:133
-#: includes/class-jeo.php:172
-msgid "The onboarding documentation could not be loaded."
-msgstr ""
-
-#: includes/admin/welcome-page.php:134
-msgid "Try again in a few moments."
-msgstr ""
-
-#: includes/admin/welcome-page.php:139
-#: js/build/layersSidebar.js:12
-#: js/build/mapBlocks.js:16
-#: js/build/mapsSidebar.js:4
-msgid "Try again"
-msgstr ""
-
 #: includes/ai/class-ai-logger.php:39
 msgctxt "Post Type General Name"
 msgid "AI Usage Logs"
@@ -1969,54 +1953,50 @@ msgstr ""
 msgid "Try saving again. If the problem persists, contact the site administrator."
 msgstr ""
 
-#: includes/class-jeo.php:173
-msgid "Try again in a few moments. If the problem persists, reinstall the JEO plugin — the welcome guide file is missing from the plugin folder."
-msgstr ""
-
-#: includes/class-jeo.php:833
+#: includes/class-jeo.php:760
 msgid "Ordered list of map-layer IDs to return."
 msgstr ""
 
-#: includes/class-jeo.php:838
+#: includes/class-jeo.php:765
 msgid "Request context."
 msgstr ""
 
-#: includes/class-jeo.php:1097
+#: includes/class-jeo.php:1024
 msgid "Mapbox was selected as the rendering library, but no Mapbox API key is configured. Falling back to MapLibre."
 msgstr ""
 
-#: includes/class-jeo.php:1098
+#: includes/class-jeo.php:1025
 msgid "Mapbox was selected as the rendering library, but the external Mapbox SDK could not be loaded. Falling back to MapLibre."
 msgstr ""
 
-#: includes/class-jeo.php:1651
+#: includes/class-jeo.php:1578
 #: js/build/mapBlocks.js:13
 msgid "Read more"
 msgstr ""
 
-#: includes/class-jeo.php:1892
+#: includes/class-jeo.php:1819
 msgid "This JEO embed is not available."
 msgstr ""
 
-#: includes/class-jeo.php:1893
+#: includes/class-jeo.php:1820
 msgid "Embed not available"
 msgstr ""
 
-#: includes/class-jeo.php:2226
+#: includes/class-jeo.php:2153
 msgid "A Mapbox style ID and access token are required."
 msgstr ""
 
-#: includes/class-jeo.php:2237
-#: includes/class-jeo.php:2275
+#: includes/class-jeo.php:2164
+#: includes/class-jeo.php:2202
 msgid "Unexpected Mapbox style payload."
 msgstr ""
 
-#: includes/class-jeo.php:2333
+#: includes/class-jeo.php:2260
 msgid "A valid http(s) style URL is required."
 msgstr ""
 
-#: includes/class-jeo.php:2348
-#: includes/class-jeo.php:2381
+#: includes/class-jeo.php:2275
+#: includes/class-jeo.php:2308
 msgid "Unexpected style JSON payload."
 msgstr ""
 
@@ -2690,18 +2670,13 @@ msgstr ""
 msgid "JEO"
 msgstr ""
 
-#: includes/menu/class-menu.php:49
-#: includes/menu/class-menu.php:50
-msgid "Welcome"
-msgstr ""
-
-#: includes/menu/class-menu.php:59
-#: includes/menu/class-menu.php:60
+#: includes/menu/class-menu.php:51
+#: includes/menu/class-menu.php:52
 msgid "Dashboard"
 msgstr ""
 
-#: includes/menu/class-menu.php:69
-#: includes/menu/class-menu.php:70
+#: includes/menu/class-menu.php:61
+#: includes/menu/class-menu.php:62
 msgid "AI Settings"
 msgstr ""
 
@@ -4611,6 +4586,12 @@ msgstr ""
 #: js/build/mapBlocks.js:16
 #: js/build/mapsSidebar.js:4
 msgid "You can still save a draft, but the map will not render until this is fixed."
+msgstr ""
+
+#: js/build/layersSidebar.js:12
+#: js/build/mapBlocks.js:16
+#: js/build/mapsSidebar.js:4
+msgid "Try again"
 msgstr ""
 
 #: js/build/layersSidebar.js:12
