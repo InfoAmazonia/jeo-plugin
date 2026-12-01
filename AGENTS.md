@@ -188,7 +188,7 @@ bash .docker/switch-php.sh         # Switch Docker PHP version for local testing
   - **UI controls**: Below the textarea there are three buttons:
     - **Send** — submits the user's message to `/context/chat`.
     - **Retry** — sends an implicit "Generate new suggestions" message to `/context/chat` without requiring user input.
-    - **Clear** — two-step inline confirmation ("Clear everything?" → "Yes, clear"/"Cancel"), disabled while the AI processes; then calls `/context/clear` and resets all local state (messages, paragraphs, conversation ID). Client + server clearing is unchanged.
+    - **Clear** — confirmation dialog (`__experimentalConfirmDialog` overlay, "Clear everything?" → "Yes, clear"/"Cancel"; ESC/overlay dismiss = cancel), disabled while the AI processes; then calls `/context/clear` and resets all local state (messages, paragraphs, conversation ID). Client + server clearing is unchanged.
   - **User badge**: User messages display a discreet username badge in the top-right corner (from `msg.username` returned by `api_get_state()`), useful for collaborative editing.
   - **State persistence**: Conversation ID, last suggestions, and clean chat messages are persisted in post meta. On mount, the frontend calls `GET /jeo/v1/context/state` to restore the previous session. This allows closing/reopening the panel or refreshing the page without losing context.
   - **Post type gate**: Only loads for post types in `enabled_post_types` (same filter as geolocation and minimap). The asset `jeo-context-sidebar` is enqueued in `class-jeo.php::enqueue_blocks_assets()` alongside `jeo-js`.
