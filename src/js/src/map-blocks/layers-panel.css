@@ -2,6 +2,10 @@
 	margin: 10px 10px 0;
 }
 
+.jeo-layers-panel > p {
+	margin-inline: 1rem;
+}
+
 .jeo-layer-description, .jeo-layer-reason {
 	font-size: 0.85em;
 	margin: 4px 0 8px;

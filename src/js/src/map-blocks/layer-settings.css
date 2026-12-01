@@ -33,15 +33,20 @@ tr .dashicon:hover {
 }
 
 .jeo-map-layer-item .handle {
+	align-items: center;
 	cursor: grab;
+	display: flex;
+	flex-direction: column;
+}
+
+.jeo-map-layer-item .handle .drag-handle {
+	order: 2;
 }
 
 /* W4 §8 — keyboard move buttons beside the drag handle. */
 .jeo-map-layer-item .handle .jeo-layer-move {
 	background: none;
 	border: 0;
-	padding: 0 2px;
-	min-width: 24px;
 	min-height: 24px;
 	cursor: pointer;
 	color: #50575e;
@@ -55,6 +60,14 @@ tr .dashicon:hover {
 .jeo-map-layer-item .handle .jeo-layer-move:focus-visible {
 	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
 	outline-offset: 1px;
+}
+
+.jeo-map-layer-item .handle .jeo-layer-move--up {
+	order: 1;
+}
+
+.jeo-map-layer-item .handle .jeo-layer-move--down {
+	order: 3;
 }
 
 .jeo-map-layer-item.dragging .handle {
